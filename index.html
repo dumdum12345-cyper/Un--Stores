@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UN Provision Store — Quality Groceries Delivered</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       AUTH GATE — shown when not logged in
+  ══════════════════════════════════════════ -->
+  <div id="auth-gate">
+
+    <!-- Login Page -->
+    <div id="auth-login" class="auth-screen active">
+      <div class="auth-card">
+
+        <div class="auth-logo">
+          <span class="logo-main">UN Provision</span>
+          <span class="logo-sub">Store · Est. 2026</span>
+        </div>
+
+        <h2 class="auth-title">Welcome Back</h2>
+        <p class="auth-sub">Sign in to browse and order fresh groceries</p>
+
+        <!-- Google Sign-In button -->
+        <button class="btn-google" onclick="loginWithGoogle()">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.08 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.34-8.16 2.34-6.26 0-11.57-3.59-13.46-8.83l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          Continue with Google
+        </button>
+
+        <div class="auth-divider"><span>or sign in with email</span></div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="login-email" class="form-control" placeholder="you@gmail.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="login-password" class="form-control" placeholder="Your password" />
+          <div id="login-err" class="auth-err"></div>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="loginWithEmail()">Sign In</button>
+
+        <p class="auth-switch">Don't have an account? <a href="#" onclick="showAuthScreen('auth-signup')">Create one →</a></p>
+
+      </div>
+    </div>
+
+    <!-- Sign-Up Page -->
+    <div id="auth-signup" class="auth-screen">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <span class="logo-main">UN Provision</span>
+          <span class="logo-sub">Store · Est. 2026</span>
+        </div>
+        <h2 class="auth-title">Create Account</h2>
+        <p class="auth-sub">Join thousands of happy customers</p>
+
+        <button class="btn-google" onclick="signUpWithGoogle()">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.08 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.34-8.16 2.34-6.26 0-11.57-3.59-13.46-8.83l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          Sign up with Google
+        </button>
+
+        <div class="auth-divider"><span>or create with email</span></div>
+
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="signup-name" class="form-control" placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="signup-email" class="form-control" placeholder="you@gmail.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password <span style="font-weight:400;color:var(--muted)">(min. 6 characters)</span></label>
+          <input type="password" id="signup-password" class="form-control" placeholder="Create a password" />
+          <div id="signup-err" class="auth-err"></div>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="signUpWithEmail()">Create Account</button>
+        <p class="auth-switch">Already have an account? <a href="#" onclick="showAuthScreen('auth-login')">Sign in →</a></p>
+      </div>
+    </div>
+
+    <!-- Admin-only Login — hidden, accessed via secret tap -->
+    <div id="auth-admin" class="auth-screen">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <span class="logo-main">UN Provision</span>
+          <span class="logo-sub">Store · Est. 2026</span>
+        </div>
+        <h2 class="auth-title">Store Access</h2>
+        <p class="auth-sub">Authorised personnel only</p>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" id="admin-email" class="form-control" placeholder="Admin email" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="admin-password" class="form-control" placeholder="Admin password" />
+          <div id="admin-err" class="auth-err"></div>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="loginAsAdmin()">Sign In</button>
+        <p class="auth-switch" style="margin-top:1rem"><a href="#" onclick="showAuthScreen('auth-login')">← Back to customer login</a></p>
+      </div>
+    </div>
+
+  </div><!-- /auth-gate -->
+
+
+  <!-- ══════════════════════════════════════════
+       MAIN APP — shown when logged in
+  ══════════════════════════════════════════ -->
+  <div id="app" style="display:none">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo" data-page="home">
+          <span class="logo-main">UN Provision</span>
+          <span class="logo-sub">Store · Est. 2026</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#" data-page="home">Home</a></li>
+          <li><a href="#" data-page="products">Products</a></li>
+          <li><a href="#" data-page="cart">Cart</a></li>
+          <li><a href="#" data-page="track">Track Order</a></li>
+          <!-- Admin link — only injected for admin users via JS -->
+          <li id="nav-account-li"><a href="#" data-page="account">👤 My Account</a></li>
+          <li id="nav-admin-li" style="display:none"><a href="#" data-page="admin">⚙ Admin</a></li>
+        </ul>
+        <div class="nav-right">
+          <button class="cart-btn" data-page="cart">🛒 <span class="cart-count">0</span></button>
+          <div class="nav-user" id="nav-user">
+            <div class="nav-avatar" id="nav-avatar">U</div>
+            <span class="nav-uname" id="nav-uname">User</span>
+            <button class="nav-logout-btn" onclick="logout()" title="Sign Out">⏏</button>
+          </div>
+          <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav">
+      <button class="mobile-close">✕</button>
+      <a href="#" data-page="home">Home</a>
+      <a href="#" data-page="products">Products</a>
+      <a href="#" data-page="cart">Cart <span class="cart-count">0</span></a>
+      <a href="#" data-page="track">Track Order</a>
+      <span id="mob-account-li"><a href="#" data-page="account"> My Account</a></span>
+      <span id="mob-admin-li" style="display:none"><a href="#" data-page="admin"> Admin Panel</a></span>
+      <a href="#" onclick="logout()" style="color:var(--terra)">⏏ Sign Out</a>
+    </div>
+
+    <!-- ══ PAGE: HOME ══ -->
+    <div id="page-home" class="page">
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-content">
+            <span style="font-family:var(--font-m);font-size:.72rem;color:var(--terra);letter-spacing:.15em;text-transform:uppercase"> Fresh Daily Provisions</span>
+            <h1>Your Trusted<br><em>Neighbourhood</em><br>Provision Store</h1>
+            <p class="hero-desc">Quality groceries and household essentials — sourced locally, delivered with care.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" data-page="products">Shop Now →</button>
+              <button class="btn btn-outline btn-lg" data-page="track">Track Order</button>
+            </div>
+            <div class="hero-stats">
+              <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Customers</span></div>
+              <div class="stat-div"></div>
+              <div class="stat"><span class="stat-num" id="hero-prod-count">49+</span><span class="stat-label">Products</span></div>
+              <div class="stat-div"></div>
+              <div class="stat"><span class="stat-num">24hr</span><span class="stat-label">Delivery</span></div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-blob"></div>
+            <div class="hcard hcard-main">
+              <div class="hcard-emoji">🛒</div>
+              <div class="hcard-text"><strong>Fresh Arrivals Today</strong><span>Eggs, Tomatoes + more</span></div>
+            </div>
+            <div class="hcard hcard-sm hc1"><span class="se">🌾</span><span>Grains</span></div>
+            <div class="hcard hcard-sm hc2"><span class="se">🥚</span><span>Farm Fresh</span></div>
+            <div class="hcard hcard-sm hc3"><span class="se">🚚</span><span>Fast Delivery</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cats">
+        <div class="container">
+          <div class="cat-row">
+            <button class="cat-pill" onclick="goToCategory('Personal Care')"> Personal Care</button>
+            <button class="cat-pill" onclick="goToCategory('Beverages')"> Beverages</button>
+            <button class="cat-pill" onclick="goToCategory('Food &amp; Groceries')"> Food & Groceries</button>
+            <button class="cat-pill" onclick="goToCategory('Dairy')"> Dairy</button>
+            <button class="cat-pill" onclick="goToCategory('Snacks')"> Snacks</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="features">
+        <div class="container">
+          <div class="feat-grid">
+            <div class="feat-card"><div class="feat-icon">🌿</div><h3>Fresh & Quality</h3><p>All products sourced fresh daily from trusted local farms and suppliers.</p></div>
+            <div class="feat-card"><div class="feat-icon">🚚</div><h3>Fast Delivery</h3><p>Same-day delivery within the city. Next-day delivery to suburbs.</p></div>
+            <div class="feat-card"><div class="feat-icon">💳</div><h3>Easy Payment</h3><p>Simple bank transfer. Upload your receipt and we verify promptly.</p></div>
+            <div class="feat-card"><div class="feat-icon">📦</div><h3>Order Tracking</h3><p>Track your order from confirmation all the way to your doorstep.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="featured" style="padding:4.5rem 0">
+        <div class="container">
+          <div class="sec-hdr">
+            <div><span class="sec-lbl"> Today's Picks</span><h2>Featured Products</h2></div>
+            <button class="btn btn-outline" data-page="products">View All →</button>
+          </div>
+          <div class="prod-grid" id="featured-grid"></div>
+        </div>
+      </section>
+
+      <section class="how">
+        <div class="container">
+          <div style="text-align:center;margin-bottom:2.5rem">
+            <span class="sec-lbl" style="display:block;margin-bottom:.5rem">Simple Process</span>
+            <h2 style="font-family:var(--font-d);font-size:clamp(1.5rem,2.5vw,2.2rem)">How It Works</h2>
+          </div>
+          <div class="steps">
+            <div class="step-card"><div class="step-n">01</div><div class="step-i">🛍️</div><h3>Browse & Select</h3><p>Explore our catalogue and add items to your cart.</p></div>
+            <div class="step-arr">→</div>
+            <div class="step-card"><div class="step-n">02</div><div class="step-i">📝</div><h3>Checkout</h3><p>Fill in your delivery details and review your order.</p></div>
+            <div class="step-arr">→</div>
+            <div class="step-card"><div class="step-n">03</div><div class="step-i">💰</div><h3>Pay & Upload</h3><p>Transfer to our bank account and upload your receipt.</p></div>
+            <div class="step-arr">→</div>
+            <div class="step-card"><div class="step-n">04</div><div class="step-i">🚚</div><h3>Delivery</h3><p>Track your order and receive it at your doorstep.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta">
+        <div class="container">
+          <div class="cta-box">
+            <div class="cta-txt">
+              <h2>Ready to Stock Your Kitchen?</h2>
+              <p>Fresh products, competitive prices, and doorstep delivery.</p>
+              <button class="btn btn-primary btn-lg" data-page="products">Browse Products</button>
+            </div>
+            <div class="cta-emo">🛒🌾🍅</div>
+          </div>
+        </div>
+      </section>
+    </div><!-- /page-home -->
+
+    <!-- ══ PAGE: PRODUCTS ══ -->
+    <div id="page-products" class="page">
+      <header class="page-header">
+        <div class="container">
+          <span class="section-label"> Our Catalogue</span>
+          <h1>Fresh Provisions</h1>
+          <p>Quality groceries sourced locally and delivered fresh</p>
+        </div>
+      </header>
+      <section class="products-sec">
+        <div class="container">
+          <div class="search-bar-wrap">
+            <div class="search-box">
+              <span class="search-ico">🔍</span>
+              <input type="text" id="search-inp" class="search-inp" placeholder="Search products…" autocomplete="off" />
+              <button class="search-clr" id="search-clr" style="display:none">✕</button>
+            </div>
+            <div class="filter-row" id="filter-tabs"></div>
+          </div>
+          <div class="results-bar">
+            <span class="results-txt" id="results-txt">Loading…</span>
+            <select id="sort-sel" class="sort-sel">
+              <option value="default">Default order</option>
+              <option value="price-asc">Price: Low → High</option>
+              <option value="price-desc">Price: High → Low</option>
+              <option value="name-asc">Name: A → Z</option>
+            </select>
+          </div>
+          <div class="prod-grid" id="prod-grid"></div>
+          <div id="prod-empty" class="empty-state" style="display:none">
+            <div class="empty-ico">🔍</div>
+            <h3>No products found</h3>
+            <p>Try a different search term or category</p>
+            <button class="btn btn-outline" onclick="clearFilters()">Clear Filters</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ══ PAGE: CART ══ -->
+    <div id="page-cart" class="page">
+      <header class="page-header">
+        <div class="container">
+          <span class="section-label">🛒 Shopping Cart</span>
+          <h1>Your Cart</h1>
+          <p>Review your items before checking out</p>
+        </div>
+      </header>
+      <section class="cart-sec">
+        <div class="container">
+          <div id="cart-has-items" style="display:none">
+            <div class="cart-layout">
+              <div>
+                <div class="cart-hdr">
+                  <h3>Cart Items</h3>
+                  <button class="btn btn-outline btn-sm" onclick="confirmClear()">🗑 Clear Cart</button>
+                </div>
+                <div class="cart-list" id="cart-list"></div>
+              </div>
+              <div class="cart-summary">
+                <h3>Order Summary</h3>
+                <div id="sum-lines"></div>
+                <div class="sum-total-row"><span>Total</span><span id="sum-total">₦0</span></div>
+                <button class="btn btn-primary btn-block" style="margin-top:1.25rem" data-page="checkout">Proceed to Checkout →</button>
+                <div class="trust-badges">
+                  <span>🔒 Secure</span><span>✅ Verified</span><span>🚚 Fast Delivery</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="cart-empty" class="empty-state" style="display:none">
+            <div class="empty-ico">🛒</div>
+            <h3>Your cart is empty</h3>
+            <p>Browse our products and add items to your cart</p>
+            <button class="btn btn-primary" data-page="products">Start Shopping</button>
+          </div>
+        </div>
+      </section>
+      <!-- Clear modal -->
+      <div class="modal-overlay" id="clear-modal">
+        <div class="modal-box">
+          <h3>Clear Cart?</h3>
+          <p>Remove all items from your cart?</p>
+          <div class="modal-btns">
+            <button class="btn btn-outline" onclick="closeModal('clear-modal')">Cancel</button>
+            <button class="btn btn-primary" onclick="doClear()">Clear All</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PAGE: CHECKOUT ══ -->
+    <div id="page-checkout" class="page">
+      <header class="page-header">
+        <div class="container">
+          <span class="section-label">💳 Place Your Order</span>
+          <h1>Checkout</h1>
+        </div>
+      </header>
+      <section class="ck-sec">
+        <div class="container">
+          <div class="ck-steps">
+            <div class="ck-step active"><span class="ck-step-n">1</span><span>Delivery</span></div>
+            <div class="sline"></div>
+            <div class="ck-step"><span class="ck-step-n">2</span><span>Payment</span></div>
+            <div class="sline"></div>
+            <div class="ck-step"><span class="ck-step-n">3</span><span>Confirmation</span></div>
+          </div>
+          <!-- Step 1 -->
+          <div class="ck-step-content active">
+            <div class="ck-layout">
+              <div class="ck-form-col">
+                <h3>Delivery Details</h3>
+                <div class="form-group"><label class="form-label">Full Name *</label><input type="text" id="ck-name" class="form-control" placeholder="Your full name" /></div>
+                <div class="form-group"><label class="form-label">Phone Number *</label><input type="tel" id="ck-phone" class="form-control" placeholder="+234 801 234 5678" /></div>
+                <div class="form-group"><label class="form-label">Delivery Address *</label><textarea id="ck-addr" class="form-control" rows="3" placeholder="Full address including street, area, city…"></textarea></div>
+                <div class="form-group"><label class="form-label">Order Note <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input type="text" id="ck-note" class="form-control" placeholder="Any special instructions?" /></div>
+                <button class="btn btn-primary btn-block" onclick="goToPayment()">Continue to Payment →</button>
+              </div>
+              <div id="co-sum-1"></div>
+            </div>
+          </div>
+          <!-- Step 2 -->
+          <div class="ck-step-content">
+            <div class="ck-layout">
+              <div>
+                <h3>Choose Payment Method</h3>
+                <div class="pay-opts">
+                  <div class="pay-opt selected" data-method="bank" onclick="selectPayMethod('bank')">
+                    <span class="pay-opt-icon">🏦</span>
+                    <div>
+                      <div class="pay-opt-title">Bank Transfer</div>
+                      <div class="pay-opt-sub">Transfer now and upload your receipt</div>
+                    </div>
+                    <span class="pay-opt-check">✓</span>
+                  </div>
+                  <div class="pay-opt" data-method="delivery" onclick="selectPayMethod('delivery')">
+                    <span class="pay-opt-icon">🚚</span>
+                    <div>
+                      <div class="pay-opt-title">Pay on Delivery</div>
+                      <div class="pay-opt-sub">Pay cash when your order arrives</div>
+                    </div>
+                    <span class="pay-opt-check">✓</span>
+                  </div>
+                </div>
+
+                <!-- Bank Transfer section -->
+                <div id="pay-bank-section">
+                  <h3 style="margin-top:1.75rem">Bank Transfer Details</h3>
+                  <div class="bank-card">
+                    <div class="bank-row"><span class="bl">Bank</span><span class="bv" id="b-bank">—</span></div>
+                    <div class="bank-row"><span class="bl">Account Name</span><span class="bv" id="b-name">—</span></div>
+                    <div class="bank-row acct-row"><span class="bl">Account No.</span><span class="bv acct-no" id="b-acct">—</span><button class="copy-btn" onclick="copyText(document.getElementById('b-acct').textContent)">Copy</button></div>
+                    <div class="bank-row amt-row"><span class="bl">Amount</span><span class="bv amt-big" id="b-amt">—</span></div>
+                  </div>
+                  <h3 style="margin-top:1.75rem">Upload Payment Proof</h3>
+                  <div class="upload-zone" id="upload-zone">
+                    <div class="uz-inner">
+                      <div class="uz-icon">📎</div>
+                      <div class="uz-txt">Click or drag your receipt here</div>
+                      <div class="uz-sub">JPG, PNG or PDF — max 10MB</div>
+                    </div>
+                    <div id="u-preview" class="u-preview">✓ <span id="u-fn"></span></div>
+                  </div>
+                  <input type="file" id="proof-file" accept="image/*,.pdf" style="display:none" />
+                </div>
+
+                <!-- Pay on Delivery section -->
+                <div id="pay-delivery-section" style="display:none">
+                  <div class="pod-info">
+                    <div class="pod-icon">🚚</div>
+                    <h3>Pay on Delivery</h3>
+                    <p>Your order will be delivered to your address. Please have the exact amount ready for the delivery rider.</p>
+                    <div class="pod-amount-row">
+                      <span>Amount to pay on delivery:</span>
+                      <strong id="pod-amount">—</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <button class="btn btn-primary btn-block" style="margin-top:1.75rem" onclick="submitOrder()">Place Order →</button>
+              </div>
+              <div id="co-sum-2"></div>
+            </div>
+          </div>
+          <!-- Step 3 -->
+          <div class="ck-step-content">
+            <div class="confirm-box">
+              <div class="confirm-tick">✓</div>
+              <h2>Order Placed!</h2>
+              <p>Your order has been received. We'll verify your payment and begin processing.</p>
+              <div class="confirm-id-row">
+                <span>Order ID:</span>
+                <strong id="confirm-oid">—</strong>
+                <button class="copy-btn" onclick="copyText(document.getElementById('confirm-oid').textContent)">Copy</button>
+              </div>
+              <div class="confirm-rows" id="confirm-rows"></div>
+              <button class="btn btn-outline btn-block" data-page="track" style="margin-top:1.5rem">Track My Order →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ══ PAGE: TRACK ══ -->
+    <div id="page-track" class="page">
+      <header class="page-header">
+        <div class="container">
+          <span class="section-label">📦 Order Tracking</span>
+          <h1>Track Your Order</h1>
+          <p>Enter your Order ID to see the status of your delivery</p>
+        </div>
+      </header>
+      <section class="track-sec">
+        <div class="container">
+          <div class="track-search">
+            <div id="recent-hint" style="display:none;margin-bottom:.75rem;font-size:.85rem;color:var(--muted)">
+              Recent order: <a href="#" id="recent-btn" onclick="fillLast();return false" style="color:var(--terra);font-weight:600"></a>
+            </div>
+            <div class="track-input-row">
+              <input type="text" id="track-inp" class="form-control track-inp" placeholder="e.g. UNPS-ABC12-XYZ" />
+              <button class="btn btn-primary" onclick="doTrack()">Track →</button>
+            </div>
+          </div>
+          <div id="track-result" style="display:none">
+            <div id="track-not-found" class="not-found-card" style="display:none">
+              <div style="font-size:2.5rem">🔍</div>
+              <h3>Order Not Found</h3>
+              <p>Double-check your Order ID and try again.</p>
+            </div>
+            <div id="track-found" style="display:none">
+              <div class="track-layout">
+                <div class="timeline-col">
+                  <div class="sc-header">
+                    <div>
+                      <div class="sc-id" id="tr-id">—</div>
+                      <div class="sc-date" id="tr-date">—</div>
+                    </div>
+                    <div class="sbadge" id="tr-badge">—</div>
+                  </div>
+                  <div class="timeline">
+                    <div class="tl-step" id="tl-pending"><div class="tl-dot"></div><div class="tl-line"></div><div class="tl-content"><div class="tl-title">Order Placed</div><div class="tl-desc">Payment proof received</div><div class="tl-date" id="tld-pending">—</div></div></div>
+                    <div class="tl-step" id="tl-verified"><div class="tl-dot"></div><div class="tl-line"></div><div class="tl-content"><div class="tl-title">Payment Verified</div><div class="tl-desc">Your payment confirmed</div><div class="tl-date" id="tld-verified">—</div></div></div>
+                    <div class="tl-step" id="tl-processing"><div class="tl-dot"></div><div class="tl-line"></div><div class="tl-content"><div class="tl-title">Processing</div><div class="tl-desc">Items being packed</div><div class="tl-date" id="tld-processing">—</div></div></div>
+                    <div class="tl-step" id="tl-shipped"><div class="tl-dot"></div><div class="tl-line"></div><div class="tl-content"><div class="tl-title">Shipped</div><div class="tl-desc">Order on its way</div><div class="tl-date" id="tld-shipped">—</div></div></div>
+                    <div class="tl-step" id="tl-delivered"><div class="tl-dot"></div><div class="tl-line" style="min-height:0"></div><div class="tl-content"><div class="tl-title">Delivered 🎉</div><div class="tl-desc">Order delivered</div><div class="tl-date" id="tld-delivered">—</div></div></div>
+                  </div>
+                  <div class="demo-ctrl">
+                    <div class="demo-lbl">🎭 DEMO — advance order status:</div>
+                    <div class="demo-btns">
+                      <button class="dbtn" onclick="simulateStatus('verified')">Verify Payment</button>
+                      <button class="dbtn" onclick="simulateStatus('processing')">Processing</button>
+                      <button class="dbtn" onclick="simulateStatus('shipped')">Shipped</button>
+                      <button class="dbtn" onclick="simulateStatus('delivered')">Delivered</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="detail-col">
+                  <div class="detail-card"><h3>📦 Order Items</h3><div id="tr-items"></div><div class="track-total"><span>Order Total</span><span id="tr-total">—</span></div></div>
+                  <div class="detail-card"><h3>📍 Delivery Details</h3><div id="tr-delivery"></div></div>
+                  <button class="btn btn-outline btn-block" onclick="resetTrack()">← Track Another Order</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="help-card">
+            <h3>Where is my Order ID?</h3>
+            <div class="help-steps">
+              <div class="hs"><span class="hsn">1</span><p>Your Order ID was shown on the confirmation screen after placing your order (e.g. <code>UNPS-ABC12-XYZ</code>).</p></div>
+              <div class="hs"><span class="hsn">2</span><p>If you placed an order in this browser, click your recent Order ID shown above the search box.</p></div>
+              <div class="hs"><span class="hsn">3</span><p>Can't find it? Call us: <strong>+234 801 234 5678</strong></p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+
+    <!-- ══ PAGE: ACCOUNT ══ -->
+    <div id="page-account" class="page">
+      <header class="page-header">
+        <div class="container">
+          <span class="section-label"> My Account</span>
+          <h1>My Account</h1>
+          <p>Manage your profile and view your order history</p>
+        </div>
+      </header>
+      <section style="padding:2.5rem 0 5rem">
+        <div class="container">
+          <div class="account-layout">
+
+            <!-- Profile -->
+            <div class="acc-card">
+              <h3> My Profile</h3>
+              <p style="font-size:.85rem;color:var(--muted);margin-top:-.25rem;margin-bottom:1.25rem">
+                Your saved details are pre-filled at checkout automatically.
+              </p>
+              <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" id="acc-name" class="form-control" placeholder="Your full name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" id="acc-email" class="form-control" disabled style="background:var(--cream);cursor:not-allowed" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" id="acc-phone" class="form-control" placeholder="+234 801 234 5678" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Default Delivery Address</label>
+                <textarea id="acc-addr" class="form-control" rows="3" placeholder="Your street address, area, city…"></textarea>
+              </div>
+              <button class="btn btn-primary" onclick="saveAccountProfile()"> Save Profile</button>
+            </div>
+
+            <!-- Order History -->
+            <div>
+              <h3 style="margin:0 0 1rem"> My Orders</h3>
+              <div id="acc-orders"></div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ══ PAGE: ADMIN ══ -->
+    <div id="page-admin" class="page">
+      <header class="page-header">
+        <div class="container">
+          <span class="section-label"> Admin Dashboard</span>
+          <h1>Store Management</h1>
+          <p>Manage products, orders, and customer payments</p>
+        </div>
+      </header>
+      <section style="padding:2rem 0 5rem">
+        <div class="container">
+
+          <!-- Admin Tabs -->
+          <div class="admin-tabs">
+            <button class="admin-tab-btn active" data-tab="products" onclick="switchAdminTab('products')"> Products</button>
+            <button class="admin-tab-btn" data-tab="orders" onclick="switchAdminTab('orders')"> Orders</button>
+          </div>
+
+          <!-- PRODUCTS TAB -->
+          <div class="admin-tab-panel" data-tab="products">
+          <!-- Stats -->
+          <div class="admin-stats">
+            <div class="admin-stat-card"><div class="asc-num" id="admin-total-count">0</div><div class="asc-lbl"> Total Products</div></div>
+            <div class="admin-stat-card"><div class="asc-num" id="admin-img-count">0</div><div class="asc-lbl">🖼 With Images</div></div>
+            <div class="admin-stat-card"><div class="asc-num" id="admin-feat-count">0</div><div class="asc-lbl">⭐ Featured</div></div>
+          </div>
+
+
+
+          <!-- ADD NEW PRODUCT -->
+          <div class="add-product-card">
+            <div class="add-prod-hdr" onclick="toggleAddForm()">
+              <div>
+                <h3 style="margin:0">➕ Add New Product</h3>
+                <p style="margin:.2rem 0 0;font-size:.85rem;color:var(--muted)">Add a new product to the store catalogue</p>
+              </div>
+              <span class="add-toggle-icon" id="add-toggle-icon">▼</span>
+            </div>
+            <div id="add-product-form" style="display:none">
+              <div class="add-form-grid">
+                <div class="form-group">
+                  <label class="form-label">Product Name *</label>
+                  <input type="text" id="new-name" class="form-control" placeholder="e.g. Dettol Original Soap" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Category *</label>
+                  <select id="new-cat" class="form-control">
+                    <option value="">Select category</option>
+                    <option>Personal Care</option>
+                    <option>Beverages</option>
+                    <option>Food &amp; Groceries</option>
+                    <option>Dairy</option>
+                    <option>Snacks</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Price (₦) *</label>
+                  <input type="number" id="new-price" class="form-control" placeholder="e.g. 500" min="1" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Unit *</label>
+                  <input type="text" id="new-unit" class="form-control" placeholder="e.g. per bar, per pack, per tin" />
+                </div>
+                <div class="form-group" style="grid-column:1/-1">
+                  <label class="form-label">Description *</label>
+                  <textarea id="new-desc" class="form-control" rows="2" placeholder="Brief description of the product…"></textarea>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Product Image <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+                  <div class="new-img-upload" id="new-img-zone" onclick="document.getElementById('new-img-file').click()">
+                    <div id="new-img-preview-wrap">
+                      <div class="new-img-placeholder">📷<br><span>Click to upload image</span></div>
+                    </div>
+                  </div>
+                  <input type="file" id="new-img-file" accept="image/*" style="display:none" onchange="onNewProductImg(this)" />
+                </div>
+                <div class="form-group" style="display:flex;align-items:center;gap:.75rem;padding-top:1.5rem">
+                  <label class="feat-toggle" title="Mark as Featured">
+                    <input type="checkbox" id="new-featured" />
+                    <span class="feat-slider"></span>
+                  </label>
+                  <span style="font-size:.85rem;font-weight:600">Add to Featured Products</span>
+                </div>
+              </div>
+              <div id="add-prod-err" class="auth-err" style="margin-bottom:.75rem"></div>
+              <button class="btn btn-primary" onclick="submitNewProduct()">➕ Add Product to Store</button>
+              <button class="btn btn-outline" onclick="resetNewProductForm()" style="margin-left:.5rem">Reset</button>
+            </div>
+          </div>
+
+          <!-- Image Manager -->
+          <div style="margin-top:2rem">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;margin-bottom:1rem">
+              <h3 style="margin:0">🖼 Manage Product Images</h3>
+              <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center">
+                <div class="filter-row" id="admin-filter-row" style="margin:0"></div>
+                <button class="btn btn-outline btn-sm" onclick="adminClearAll()"> Remove All Images</button>
+              </div>
+            </div>
+            <div id="admin-product-list"></div>
+          </div><!-- /image manager -->
+          </div><!-- /products tab panel -->
+
+          <!-- ORDERS TAB -->
+          <div class="admin-tab-panel" data-tab="orders" style="display:none">
+            <!-- Order Stats -->
+            <div class="admin-stats" style="grid-template-columns:repeat(4,1fr)">
+              <div class="admin-stat-card"><div class="asc-num" id="ao-stat-total">0</div><div class="asc-lbl"> Total Orders</div></div>
+              <div class="admin-stat-card"><div class="asc-num" id="ao-stat-pending">0</div><div class="asc-lbl"> Pending</div></div>
+              <div class="admin-stat-card"><div class="asc-num" id="ao-stat-delivered">0</div><div class="asc-lbl">✅ Delivered</div></div>
+              <div class="admin-stat-card"><div class="asc-num" id="ao-stat-revenue">₦0</div><div class="asc-lbl">💰 Total Revenue</div></div>
+            </div>
+
+            <!-- Filters -->
+            <div class="ao-toolbar">
+              <div class="ao-filters">
+                <button class="ao-filter-btn active" data-f="all" onclick="setAdminOrderFilter('all')">All Orders</button>
+                <button class="ao-filter-btn" data-f="pending" onclick="setAdminOrderFilter('pending')">Pending</button>
+                <button class="ao-filter-btn" data-f="verified" onclick="setAdminOrderFilter('verified')">Verified</button>
+                <button class="ao-filter-btn" data-f="processing" onclick="setAdminOrderFilter('processing')">Processing</button>
+                <button class="ao-filter-btn" data-f="shipped" onclick="setAdminOrderFilter('shipped')">Shipped</button>
+                <button class="ao-filter-btn" data-f="delivered" onclick="setAdminOrderFilter('delivered')">Delivered</button>
+              </div>
+              <div class="search-box" style="max-width:260px">
+                <span class="search-ico">🔍</span>
+                <input type="text" id="ao-search" class="search-inp" placeholder="Search by name or order ID…" />
+              </div>
+            </div>
+
+            <div id="admin-orders-list"></div>
+          </div><!-- /orders tab panel -->
+
+        </div>
+      </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="foot-inner">
+        <div class="foot-brand">
+          <span class="logo-main">UN Provision Store</span>
+          <span class="logo-sub" style="font-family:var(--font-m);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;display:block;margin:.25rem 0 .75rem">Quality Groceries · Fast Delivery</span>
+          <p>Your trusted neighbourhood provision store, delivering fresh essentials to your doorstep.</p>
+        </div>
+        <div class="foot-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#" data-page="home">Home</a></li>
+            <li><a href="#" data-page="products">Products</a></li>
+            <li><a href="#" data-page="cart">Shopping Cart</a></li>
+            <li><a href="#" data-page="track">Track Order</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>📍 12 Market Road, Lagos</li>
+            <li>📞 +234 801 234 5678</li>
+            <li>⏰ Mon–Sat, 7am–9pm</li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-btm"><span>© 2026 UN Provision Store. All rights reserved.</span></div>
+    </footer>
+
+  </div><!-- /app -->
+
+
+  <!-- Firebase SDK (loaded before script.js) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup,
+             createUserWithEmailAndPassword, signInWithEmailAndPassword,
+             onAuthStateChanged, signOut, updateProfile
+           } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    /* ════════════════════════════════════════
+       FIREBASE CONFIG — REPLACE THESE VALUES
+       ════════════════════════════════════════
+       Steps:
+       1. Go to https://console.firebase.google.com
+       2. Click "Add project" → give it a name → Continue
+       3. In your project: Click ⚙ Settings → "Your apps" → Web (</>)
+       4. Register the app → copy the firebaseConfig object below
+       5. Go to Authentication → Get started → Sign-in method
+          → Enable "Google" and "Email/Password"
+       ════════════════════════════════════════ */
+    const firebaseConfig = {
+      apiKey:            "AIzaSyAWRsK1w8ceJGiu-A3MkP3cp1olAOLdotM",
+      authDomain:        "un-provision-store.firebaseapp.com",
+      projectId:         "un-provision-store",
+      storageBucket:     "un-provision-store.firebasestorage.app",
+      messagingSenderId: "584345761843",
+      appId:             "1:584345761843:web:b07bea0a27cfd8f21c0b46"
+    };
+
+    const ADMIN_EMAIL = "admin@unprovision.com"; /* change to your admin email */
+
+    const app      = initializeApp(firebaseConfig);
+    const auth     = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    /* Expose auth functions to global scope for onclick handlers */
+    window._fbAuth = {
+      loginWithGoogle: function() {
+        signInWithPopup(auth, provider)
+          .then(r => window._fbOnUser(r.user))
+          .catch(e => window._fbAuthError('login-err', e.message));
+      },
+      loginWithEmail: function() {
+        const email = document.getElementById('login-email').value.trim();
+        const pass  = document.getElementById('login-password').value;
+        if (!email || !pass) { window._fbAuthError('login-err','Please fill in all fields.'); return; }
+        signInWithEmailAndPassword(auth, email, pass)
+          .then(r => window._fbOnUser(r.user))
+          .catch(e => window._fbAuthError('login-err', e.code === 'auth/wrong-password' || e.code === 'auth/user-not-found' ? 'Incorrect email or password.' : e.message));
+      },
+      signUpWithGoogle: function() {
+        signInWithPopup(auth, provider)
+          .then(r => window._fbOnUser(r.user))
+          .catch(e => window._fbAuthError('signup-err', e.message));
+      },
+      signUpWithEmail: function() {
+        const name  = document.getElementById('signup-name').value.trim();
+        const email = document.getElementById('signup-email').value.trim();
+        const pass  = document.getElementById('signup-password').value;
+        if (!name)           { window._fbAuthError('signup-err','Please enter your name.'); return; }
+        if (!email)          { window._fbAuthError('signup-err','Please enter your email.'); return; }
+        if (pass.length < 6) { window._fbAuthError('signup-err','Password must be at least 6 characters.'); return; }
+        createUserWithEmailAndPassword(auth, email, pass)
+          .then(r => updateProfile(r.user, { displayName: name }).then(() => window._fbOnUser(r.user, name)))
+          .catch(e => window._fbAuthError('signup-err', e.code === 'auth/email-already-in-use' ? 'An account with this email already exists.' : e.message));
+      },
+      logout: function() {
+        signOut(auth).then(() => {
+          window.clearSession();
+          document.getElementById('app').style.display = 'none';
+          document.getElementById('auth-gate').style.display = 'flex';
+          window.showAuthScreen('auth-login');
+          window.toast('Signed out', 'info');
+        });
+      }
+    };
+
+    window._fbOnUser = function(user, nameOverride) {
+      const name  = nameOverride || user.displayName || user.email.split('@')[0];
+      const email = user.email.toLowerCase();
+      const role  = email === ADMIN_EMAIL.toLowerCase() ? 'admin' : 'customer';
+      const sess  = { name, email, role, uid: user.uid };
+      window.saveSession(sess);
+      window.bootApp(sess);
+    };
+
+    window._fbAuthError = function(elId, msg) {
+      const el = document.getElementById(elId);
+      if (el) el.textContent = msg;
+    };
+
+    /* Listen for auth state changes (handles refresh / tab restore) */
+    onAuthStateChanged(auth, user => {
+      if (user && !window._appBooted) {
+        window._fbOnUser(user);
+      } else if (!user) {
+        window.clearSession();
+      }
+    });
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
